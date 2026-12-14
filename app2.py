@@ -14,6 +14,7 @@ from dash import dcc, html, Dash
 from dash.dependencies import Input, Output
 import dash_bootstrap_components as dbc
 import dash_ag_grid as dag
+import zipfile
 
 
 # # Vision for Project
@@ -43,17 +44,31 @@ import dash_ag_grid as dag
 # engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Incorporate data
-
+with zipfile.ZipFile("file.zip", "r") as zipf:
+    with zipf.read('2025-26 Educational Environment Final(1)(1).xlsx') as va_stats:
+        vadf = pd.read_excel(va_stats, skiprows=4)
+    with zipf.read('2024-25 SWD Participation and Performance Report.xlsx') as swd:
+        swd_df = pd.read_excel(swd, skiprows=2)  # need to skip the first two rows and the last row
+    with zipf.read('EDGE_GEOCODE_PUBLICSCH_2425.xlsx') as geocode_schools:
+        geocode_schoolsdf = pd.read_excel(geocode_schools)  # addresses
+    with zipf.read('Public_School_report.csv') as directory:
+        directorydf = pd.read_csv(directory, skiprows=[0, 1, 301, 987, 1257, 1552, 2744])  # some of the rows had too many fields
+        # VA schools with addresses!!!!
+    with zipf.read('tl-dataset-US-2026-11-01T11_23_32-stops.csv') as geocsv_stops1:
+        geocsv_stops = pd.read_csv(geocsv_stops1)
+    
+    
+    #print(content.decode())
 
 # VA statistics... not specific to school
-vadf = pd.read_excel('2025-26 Educational Environment Final(1)(1).xlsx', skiprows=4)
+
 
 # specific to school
-swd_df = pd.read_excel('2024-25 SWD Participation and Performance Report.xlsx', skiprows=2)  # need to skip the first two rows and the last row
+
 swd_df = swd_df[swd_df['Level Type'] == 'School']  # it's not 'VA' it's 'VA ' # VA statistics specific to school
 
 #https://nces.ed.gov/programs/edge/Geographic/SchoolLocations
-geocode_schoolsdf = pd.read_excel('EDGE_GEOCODE_PUBLICSCH_2425.xlsx')  # addresses
+
 geocode_schoolsdf = geocode_schoolsdf.loc[geocode_schoolsdf['STATE'] == 'VA']  # filter to Virginia
 schools_gdf = gpd.GeoDataFrame(
     geocode_schoolsdf, geometry=gpd.points_from_xy(geocode_schoolsdf.LON, geocode_schoolsdf.LAT), crs="EPSG:4326"
@@ -61,8 +76,7 @@ schools_gdf = gpd.GeoDataFrame(
 
 va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
 
-directorydf = pd.read_csv('Public_School_report.csv', skiprows=[0, 1, 301, 987, 1257, 1552, 2744])  # some of the rows had too many fields
-# VA schools with addresses!!!!
+
 
 # VA public transportation
 geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')
