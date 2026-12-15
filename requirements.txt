@@ -23,3 +23,10 @@ pyglet==2.1.16  # required for geoplotlib
 # geoplotlib==0.3.2  # see above
 # I am looking for packages about accessibility,
 # and about distances between real-life addresses on a map of the US.
+requests
+sqlalchemy
+psycopg[binary]
+gunicorn
+plotly
+dash
+dash-bootstrap-components
