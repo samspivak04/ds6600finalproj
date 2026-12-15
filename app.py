@@ -39,9 +39,9 @@ import zipfile
 #     - output: redirect to idea act page of government website
 
 # Connect to our deployed Neon DB
-NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
-NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
-engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
+# NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
+# NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
+# engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
@@ -98,7 +98,7 @@ external_stylesheets = [dbc.themes.CERULEAN]
 app = Dash(__name__, external_stylesheets = external_stylesheets)
 server = app.server
 
-app = Dash()
+# app = Dash()
 
 # # Requires Dash 2.17.0 or later
 # app.layout = [html.Div(children='Hello World')]

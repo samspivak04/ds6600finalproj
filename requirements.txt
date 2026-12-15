@@ -30,3 +30,11 @@ gunicorn
 plotly
 dash
 dash-bootstrap-components
+geopandas
+
+os
+pygris
+dash.dependencies
+dash_bootstrap_components
+dash_ag_grid
+zipfile
