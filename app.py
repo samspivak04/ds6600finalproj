@@ -15,6 +15,7 @@ from dash.dependencies import Input, Output
 import dash_bootstrap_components as dbc
 import dash_ag_grid as dag
 import zipfile
+import dotenv
 
 
 # # Vision for Project
@@ -38,10 +39,24 @@ import zipfile
 #     - input: click on "What is the IDEA Act?" tab
 #     - output: redirect to idea act page of government website
 
+dotenv.load_dotenv()
+POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
+
+dbms = 'postgresql'
+package = 'psycopg'
+user = 'postgres'
+password = POSTGRES_PASSWORD
+host = 'localhost'
+port = '5432'
+db = 'ideadashboard'
+
+engine = create_engine(f'{dbms}+{package}://{user}:{password}@{host}:{port}/{db}')
+
+
 # Connect to our deployed Neon DB
-# NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
-# NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
-# engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
+NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
+NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
+engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
@@ -120,8 +135,8 @@ directory_chart = dag.AgGrid(
 fig1 = px.scatter_map(schools_gdf, lat="LAT", lon="LON", hover_name="NAME", hover_data=["STREET", "ZIP", "CITY"], map_style = "open-street-map")  # schools graph
 explore1 = dcc.Graph(figure=fig1)
 
-fig2 = px.scatter_map(va_sd, hover_name="NAME", hover_data=["LOGRADE", "HIGRADE"], map_style = "open-street-map")  # schools graph
-explore2 = dcc.Graph(figure=fig2)
+# fig2 = px.scatter_map(va_sd, hover_name="NAME", hover_data=["LOGRADE", "HIGRADE"], map_style = "open-street-map")  # schools graph
+# explore2 = dcc.Graph(figure=fig2)
 
 fig3 = px.scatter_map(geocsv_stops_gdf, lat="stop_lat", lon="stop_lon", color="route_color_1", hover_name="stop_name", hover_data=["stop_desc", 
 "agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map")  # hover_data only columns with none missing...
@@ -142,7 +157,25 @@ explore3 = dcc.Graph(figure=fig3)
 #     '''
 # database_schoolname = pd.read_sql_query(myquery, con=engine)
 # join school addresses and public transportation along lat/lon
-# join school addresses and directory along school name
+
+
+# join school addresses and directory along school name (PK should be nces id)
+# myquery = f'''
+#     SELECT *
+#     FROM schools_gdf sgdf
+#     INNER JOIN directorydf ddf 
+#         ON sgdf.NCESSCH = ddf.[NCES School Num ]     
+#     '''
+# database_schoolname = pd.read_sql_query(myquery, con=engine)
+# schools_gdf = schools_gdf.drop(columns="geometry")
+# schools_gdf = schools_gdf.rename(columns={"NCESSCH":"ncesschoolnum"})
+# directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
+# database_schoolname = schools_gdf.merge(
+#     directorydf,
+#     on="ncesschoolnum",
+#     how="inner"
+# )
+
 
 # App layout
 app.layout = [
@@ -180,6 +213,7 @@ All the data I used is free and publicly available (albeit hard to find). Users 
 - <https://dash.plotly.com/dash-ag-grid/column-sizing>
 - <https://dash.plotly.com/dash-html-components>
 - <https://plotly.com/python/tile-county-choropleth/>
+- <https://www.sqlshack.com/how-to-write-sql-queries-with-spaces-in-column-names/>
 
 # Generative AI for Coding Help and Git Troubleshooting:
 - GitHub Copilot

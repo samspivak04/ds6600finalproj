@@ -34,7 +34,7 @@ geopandas
 
 # os
 pygris
-dash.dependencies
+#dash.dependencies
 dash_bootstrap_components
 dash_ag_grid
 zipfile
