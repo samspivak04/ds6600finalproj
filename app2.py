@@ -39,29 +39,26 @@ import zipfile
 #     - output: redirect to idea act page of government website
 
 # Connect to our deployed Neon DB
-# NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
-# NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
-# engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
+NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
+NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
+engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Incorporate data
-with zipfile.ZipFile("file.zip", "r") as zipf:
-    with zipf.read('2025-26 Educational Environment Final(1)(1).xlsx') as va_stats:
-        vadf = pd.read_excel(va_stats, skiprows=4)
-    with zipf.read('2024-25 SWD Participation and Performance Report.xlsx') as swd:
+with zipfile.ZipFile("finalprojdata.zip") as zipf:
+    with zipf.open("finalprojdata/2025-26 Educational Environment Final(1)(1).xlsx") as va_stats:
+        vadf = pd.read_excel(va_stats, skiprows=4)  # VA statistics... not specific to school
+    with zipf.open("finalprojdata/2024-25 SWD Participation and Performance Report.xlsx") as swd:
         swd_df = pd.read_excel(swd, skiprows=2)  # need to skip the first two rows and the last row
-    with zipf.read('EDGE_GEOCODE_PUBLICSCH_2425.xlsx') as geocode_schools:
+    with zipf.open("finalprojdata/EDGE_GEOCODE_PUBLICSCH_2425.xlsx") as geocode_schools:
         geocode_schoolsdf = pd.read_excel(geocode_schools)  # addresses
-    with zipf.read('Public_School_report.csv') as directory:
+    with zipf.open("finalprojdata/Public_School_report.csv") as directory:
         directorydf = pd.read_csv(directory, skiprows=[0, 1, 301, 987, 1257, 1552, 2744])  # some of the rows had too many fields
         # VA schools with addresses!!!!
-    with zipf.read('tl-dataset-US-2026-11-01T11_23_32-stops.csv') as geocsv_stops1:
+    with zipf.open("finalprojdata/tl-dataset-US-2026-11-01T11_23_32-stops.csv") as geocsv_stops1:
         geocsv_stops = pd.read_csv(geocsv_stops1)
     
     
     #print(content.decode())
-
-# VA statistics... not specific to school
-
 
 # specific to school
 
@@ -76,10 +73,8 @@ schools_gdf = gpd.GeoDataFrame(
 
 va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
 
-
-
 # VA public transportation
-geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')
+#geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')
 geocsv_stops = geocsv_stops[geocsv_stops['adm1_name'] == 'Virginia']  # filter to only the stops in Virginia
 geocsv_stops = geocsv_stops.drop(columns=['feed_id', 'feed_version_sha1', 'feed_version_fetched_at', 'departure_count_dow1', 'departure_count_dow1_dir0',
        'departure_count_dow1_dir1', 'departure_count_dow2',
@@ -108,13 +103,53 @@ app = Dash()
 # # Requires Dash 2.17.0 or later
 # app.layout = [html.Div(children='Hello World')]
 
+# Graphs, Charts, etc.
+swd_chart = dag.AgGrid(
+                    rowData=swd_df.to_dict('records'),  # not readable header!!!!!!!!!!
+                    columnDefs=[{"field": i, 'width': 250} for i in swd_df.columns],  # VA school stats
+                    )
+
+#m = va_sd.explore()
+# schools_gdf.explore(
+#     m=m,
+#     color="pink"
+# )
+fig1 = px.scatter_map(schools_gdf, lat="LAT", lon="LON", hover_name="NAME", hover_data=["STREET", "ZIP", "CITY"], map_style = "open-street-map")  # schools graph
+explore1 = dcc.Graph(figure=fig1)
+
+fig2 = px.scatter_map(va_sd, hover_name="NAME", hover_data=["LOGRADE", "HIGRADE"], map_style = "open-street-map")  # schools graph
+explore2 = dcc.Graph(figure=fig2)
+
+fig3 = px.scatter_map(geocsv_stops_gdf, lat="stop_lat", lon="stop_lon", color="route_color_1", hover_name="stop_name", hover_data=["stop_desc", 
+"agency_name_1", "route_id_1"], map_style = "open-street-map")  # hover_data only columns with none missing...
+explore3 = dcc.Graph(figure=fig3)
+
+# Put the Data into One Database
+myquery = f'''
+        SELECT c.bioguide_id, vc.agree, m.left_right_ideology, m.party, m.state, m.district, m.full_name
+        FROM vote_compare vc
+        INNER JOIN crosswalk c 
+            ON vc.icpsr_comparison_member = c.icpsr
+        INNER JOIN members m
+            ON c.bioguide_id = m.bioguide_id
+        WHERE vc.icpsr_member = (SELECT icpsr
+                              FROM crosswalk
+                              WHERE bioguide_id='{b}'
+                              LIMIT 1)        
+    '''
+database_schoolname = pd.read_sql_query(myquery, con=engine)
+
+
 # App layout
 app.layout = [
-    html.Div(children='IDEA Accommodations and Special Education Services Finder Dashboard -- Virginia'),
-    dag.AgGrid(
-        rowData=swd_df.to_dict('records'),
-        columnDefs=[{"field": i} for i in swd_df.columns]  # VA school stats
-    )
+    html.H1(children='IDEA Accommodations and Special Education Services Finder Dashboard -- Virginia'),
+    dcc.Tabs([
+            dcc.Tab(label = 'Locations', children = [explore1, explore2, explore3]),
+            dcc.Tab(label = 'School-Specific Information', children = []),
+            dcc.Tab(label = 'Virginia Public Schools Information', children = [swd_chart]),
+            dcc.Tab(label = 'What Is the IDEA Act?', children = []),
+            dcc.Tab(label = 'Sources and Acknowledgements', children = [])
+            ])
 ]
 
 if __name__ == '__main__':

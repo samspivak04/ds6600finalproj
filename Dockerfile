@@ -1,6 +1,6 @@
 FROM python:latest
 
-WORKDIR /app
+WORKDIR /ideadashboard2026
 
 # Dependencies first, so Docker caches this layer and rebuilds stay fast
 # when only your code changes.
@@ -14,4 +14,4 @@ ENV PORT=8050
 EXPOSE 8050
 
 # CMD ["gunicorn", "--bind", "0.0.0.0:8050", "src.app:server"]
-CMD ["sleep", "infinity"]
+CMD ["python"]
