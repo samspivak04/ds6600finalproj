@@ -32,7 +32,7 @@ dash
 dash-bootstrap-components
 geopandas
 
-os
+# os
 pygris
 dash.dependencies
 dash_bootstrap_components

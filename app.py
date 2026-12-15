@@ -124,7 +124,7 @@ fig2 = px.scatter_map(va_sd, hover_name="NAME", hover_data=["LOGRADE", "HIGRADE"
 explore2 = dcc.Graph(figure=fig2)
 
 fig3 = px.scatter_map(geocsv_stops_gdf, lat="stop_lat", lon="stop_lon", color="route_color_1", hover_name="stop_name", hover_data=["stop_desc", 
-"agency_name_1", "route_id_1"], map_style = "open-street-map")  # hover_data only columns with none missing...
+"agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map")  # hover_data only columns with none missing...
 explore3 = dcc.Graph(figure=fig3)
 
 # Put the Data into One Database
@@ -148,13 +148,13 @@ explore3 = dcc.Graph(figure=fig3)
 app.layout = [
     html.H1(children='IDEA Accommodations and Special Education Services Finder Dashboard -- Virginia'),
     dcc.Tabs([
-            dcc.Tab(label = 'Locations', children = [explore1, explore2, explore3]),
+            dcc.Tab(label = 'Locations', children = [explore1, explore3]),
             dcc.Tab(label = 'School-Specific Information', children = [directory_chart]),
             dcc.Tab(label = 'Virginia Public Schools Information', children = [swd_chart]),
             dcc.Tab(label = 'What Is the IDEA Act?', children = [dcc.Markdown('''
             The **Individuals with Disabilities Education Act (IDEA)** ensures a free appropriate public education and special education services for eligible children with disabilities in the US. For more information about IDEA and how to find services, please visit:
-            [Virginia Department of Education on the IDEA Act](https://www.doe.virginia.gov/programs-services/federal-programs/individuals-with-disabilities-education-act)
-            [US Department of Education on the IDEA Act](https://www.ed.gov/laws-and-policy/individuals-disabilities/individuals-disabilities-education-act-idea?afd_azwaf_tok=eyJraWQiOiI3NDBDNkY2RkQwRkExOENBMDkwQTk3Nzk0N0M2NEY3NThDQzZBM0IxNzA2RTY2RTBCMkI0QjcyMjBBODQ5RjA4IiwiYWxnIjoiUlMyNTYifQ.eyJhdWQiOiJ3d3cuZWQuZ292IiwiZXhwIjoxNzk3MzA5NTczLCJpYXQiOjE3OTczMDk1NjMsImlzcyI6InRpZXIxLTY4NDY1YzdjN2YtcXB6cjYiLCJzdWIiOiIyNjo4MzAzOjQxMTQ6ZGUyNzpiZDU5OjExYjg6YjVjNzpiZjI2IiwiZGF0YSI6eyJ0eXBlIjoiaXNzdWVkIiwicmVmIjoiMjAyNjEyMTVUMDQzOTIzWi0xNjg0NjVjN2M3ZnFwenI2aEMxSUFEOWR2ODAwMDAwMDE2czAwMDAwMDAwMDJrMnUiLCJiIjoiWjA4alFPT1MxNFhFU0tKNFV5RXpCWVFRTTRLQnpLZGJJcXc2SzJxb3ZkZyIsImgiOiJCSHk4REk2Rzgyb0p5X2U0VDVaN3lfYzhodU5zdGtKWGVhWHBXNUJrZmdnIn19.WM6KFBO__bTbqNxxXye2SV4pnKO-QyRpQKvauucrGcZ0tQ1-7b9kHGG7hd21hWyPhCgyG8PLeL3WjrPGBK5hFtsCdkpHTS2Xj6DEoS3LXKgPC1drgPMzHIwsFVAbY_9bNnseFJrAF5QgOS67ptiRUJOCXkpE91x20onyKpNF8rtU3XzltbIPEhE9h-cTtd51eMddyAY6vhLttGsD-eQ2EdADlKFAHK7LxqDBIzGvfn_5rfEPBfYpWHODEsmbkFwRS3CD7xKEbelWZh9VqU_7clGYQMFn2CWY2bqoP7av4vUtYZbS8bAld83Nrjf95ed5v-yLXHvaLOcCRhm2_Poqag.WF3obl2IDtqgvMFRqVdYkD5s)
+            - [Virginia Department of Education on the IDEA Act](https://www.doe.virginia.gov/programs-services/federal-programs/individuals-with-disabilities-education-act)
+            - [US Department of Education on the IDEA Act](https://www.ed.gov/laws-and-policy/individuals-disabilities/individuals-disabilities-education-act-idea?afd_azwaf_tok=eyJraWQiOiI3NDBDNkY2RkQwRkExOENBMDkwQTk3Nzk0N0M2NEY3NThDQzZBM0IxNzA2RTY2RTBCMkI0QjcyMjBBODQ5RjA4IiwiYWxnIjoiUlMyNTYifQ.eyJhdWQiOiJ3d3cuZWQuZ292IiwiZXhwIjoxNzk3MzA5NTczLCJpYXQiOjE3OTczMDk1NjMsImlzcyI6InRpZXIxLTY4NDY1YzdjN2YtcXB6cjYiLCJzdWIiOiIyNjo4MzAzOjQxMTQ6ZGUyNzpiZDU5OjExYjg6YjVjNzpiZjI2IiwiZGF0YSI6eyJ0eXBlIjoiaXNzdWVkIiwicmVmIjoiMjAyNjEyMTVUMDQzOTIzWi0xNjg0NjVjN2M3ZnFwenI2aEMxSUFEOWR2ODAwMDAwMDE2czAwMDAwMDAwMDJrMnUiLCJiIjoiWjA4alFPT1MxNFhFU0tKNFV5RXpCWVFRTTRLQnpLZGJJcXc2SzJxb3ZkZyIsImgiOiJCSHk4REk2Rzgyb0p5X2U0VDVaN3lfYzhodU5zdGtKWGVhWHBXNUJrZmdnIn19.WM6KFBO__bTbqNxxXye2SV4pnKO-QyRpQKvauucrGcZ0tQ1-7b9kHGG7hd21hWyPhCgyG8PLeL3WjrPGBK5hFtsCdkpHTS2Xj6DEoS3LXKgPC1drgPMzHIwsFVAbY_9bNnseFJrAF5QgOS67ptiRUJOCXkpE91x20onyKpNF8rtU3XzltbIPEhE9h-cTtd51eMddyAY6vhLttGsD-eQ2EdADlKFAHK7LxqDBIzGvfn_5rfEPBfYpWHODEsmbkFwRS3CD7xKEbelWZh9VqU_7clGYQMFn2CWY2bqoP7av4vUtYZbS8bAld83Nrjf95ed5v-yLXHvaLOcCRhm2_Poqag.WF3obl2IDtqgvMFRqVdYkD5s)
 ''')]),
             dcc.Tab(label = 'Sources and Acknowledgements', children = [dcc.Markdown('''
 # Data Sources:
