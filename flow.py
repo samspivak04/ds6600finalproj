@@ -147,7 +147,12 @@ database_schoolname = pd.read_sql_query(myquery, con=engine)
 #     how="inner"
 # 
 
-
+# dbml
+tables = [vadf, swd_df, database_schoolname, geocsv_stops_gdf]
+print(idea.pandas_df_to_dbml(vadf, 'vadf'))
+print(idea.pandas_df_to_dbml(swd_df, 'swd_df'))
+print(idea.pandas_df_to_dbml(database_schoolname, 'database_schoolname'))
+print(idea.pandas_df_to_dbml(geocsv_stops_gdf, 'geocsv_stops_gdf'))
 
 ## Launch docker
 @task

@@ -76,43 +76,6 @@ database_schoolname_chart = dag.AgGrid(
 #     color="pink"
 # )
 
-# Document data
-def pandas_df_to_dbml(self, df: pd.DataFrame, table_name: str) -> str:
-    """
-    Converts a pandas DataFrame to a DBML string.
-
-    Args:
-        df: The pandas DataFrame to convert.
-        table_name: The name of the table in the DBML schema.
-
-    Returns:
-        A DBML string representing the DataFrame schema.
-    """
-    dbml_string = f"Table {table_name} {{\n"
-    for column_name, column_type in df.dtypes.items():
-        dbml_type = self.map_pandas_dtype_to_dbml_type(column_type)
-        dbml_string += f"  {column_name} {dbml_type}\n"
-    dbml_string += "}\n"
-    return dbml_string
-
-def map_pandas_dtype_to_dbml_type(self, dtype) -> str:
-    """Maps a pandas dtype to a DBML type."""
-    dtype_name = str(dtype)
-    if "int" in dtype_name:
-        return "int"
-    if "float" in dtype_name:
-        return "float"
-    if "datetime" in dtype_name:
-        return "datetime"
-    return "varchar"
-
-# dbml
-tables = [vadf, swd_df, database_schoolname, geocsv_stops_gdf]
-print(pandas_df_to_dbml(vadf, "vadf"))
-print(pandas_df_to_dbml(swd_df, "swd_df"))
-print(pandas_df_to_dbml(database_schoolname, "database_schoolname"))
-print(pandas_df_to_dbml(geocsv_stops_gdf, "geocsv_stops_gdf"))
-
 fig1 = px.scatter_map(schools_gdf, lat="LAT", lon="LON", hover_name="NAME", hover_data=["STREET", "ZIP", "CITY"], map_style = "open-street-map", title="Map of VA Public Schools")  # schools graph
 explore1 = dcc.Graph(figure=fig1)
 

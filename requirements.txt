@@ -15,14 +15,36 @@
 # gunicorn==23.0.0
 
 
-pandas==3.0.6
-numpy==2.5.3
-matplotlib==3.11.2
-pyglet==2.1.16  # required for geoplotlib
-# basemap==2.0.0  # for US map features, part of matplotlib
-# geoplotlib==0.3.2  # see above
-# I am looking for packages about accessibility,
-# and about distances between real-life addresses on a map of the US.
+# pandas==3.0.6
+# numpy==2.5.3
+# matplotlib==3.11.2
+# pyglet==2.1.16  # required for geoplotlib
+# # basemap==2.0.0  # for US map features, part of matplotlib
+# # geoplotlib==0.3.2  # see above
+# # I am looking for packages about accessibility,
+# # and about distances between real-life addresses on a map of the US.
+# requests
+# sqlalchemy
+# psycopg[binary]
+# gunicorn
+# plotly
+# dash
+# dash-bootstrap-components
+# geopandas
+
+# # os
+# pygris
+# #dash.dependencies
+# dash_bootstrap_components
+# dash_ag_grid
+# python-dotenv==1.2.4
+# PyYAML==6.0.5
+# prefect==3.9.8
+
+pandas
+numpy
+matplotlib
+pyglet
 requests
 sqlalchemy
 psycopg[binary]
@@ -31,12 +53,9 @@ plotly
 dash
 dash-bootstrap-components
 geopandas
-
-# os
 pygris
-#dash.dependencies
 dash_bootstrap_components
 dash_ag_grid
-python-dotenv==1.2.4
-PyYAML==6.0.5
-prefect==3.9.8
+python-dotenv
+PyYAML
+prefect
