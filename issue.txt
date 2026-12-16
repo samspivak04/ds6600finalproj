@@ -1,0 +1,7 @@
+sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 5432 failed: could not initiate GSSAPI security context: No credentials were supplied, or the credentials were unavailable or inaccessible: Credential cache is empty
+connection to server at "127.0.0.1", port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.19.0.1", user "postgres", database "ideadashboard", no encryption
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: 5432, hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: could not initiate GSSAPI security context: No credentials were supplied, or the credentials were unavailable or inaccessible: Credential cache is empty
+connection to server at "::1", port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.19.0.1", user "postgres", database "ideadashboard", no encryption
+- host: 'localhost', port: 5432, hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: could not initiate GSSAPI security context: No credentials were supplied, or the credentials were unavailable or inaccessible: Credential cache is empty
+connection to server at "127.0.0.1", port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.19.0.1", user "postgres", database "ideadashboard", no encryption
