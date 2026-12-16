@@ -25,6 +25,7 @@ import zipfile
 import dotenv
 
 idea = ideadashboard()
+engine=idea.engine
 
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
