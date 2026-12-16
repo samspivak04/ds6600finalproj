@@ -25,7 +25,7 @@ import zipfile
 import dotenv
 
 idea = ideadashboard()
-engine=idea.engine
+engine=idea.neon_engine
 
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
