@@ -3,7 +3,7 @@ import pandas as pd
 pd.options.mode.copy_on_write = True
 import requests
 import json
-import dotenv
+from dotenv import load_dotenv
 import os
 import time
 import yaml
@@ -25,7 +25,7 @@ engine = create_engine(f'{dbms}+{package}://{user}:{password}@{host}:{port}/{db}
 class ideadashboard:
     # ENV variables and user agent
     def __init__(self):
-        dotenv.load_dotenv()
+        dotenv.load_dotenv(override=True)
         self.POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
         #self.congresskey = os.getenv('congresskey')
         #self.feckey = os.getenv('feckey')
