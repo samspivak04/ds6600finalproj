@@ -26,19 +26,6 @@ import dotenv
 
 idea = ideadashboard()
 
-dotenv.load_dotenv()
-POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
-
-dbms = 'postgresql'
-package = 'psycopg'
-user = 'postgres'
-password = POSTGRES_PASSWORD
-host = 'localhost'
-port = '5432'
-db = 'ideadashboard'
-
-engine = create_engine(f'{dbms}+{package}://{user}:{password}@{host}:{port}/{db}',  connect_args={'connect_timeout': 10})
-
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
     with zipf.open("finalprojdata/2025-26 Educational Environment Final(1)(1).xlsx") as va_stats:

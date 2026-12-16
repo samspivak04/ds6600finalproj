@@ -18,36 +18,10 @@ import zipfile
 import dotenv
 from flow import *
 
-# # Vision for Project
-# what i want:
-# - step 1: locations
-#     - input: zip code
-#     - output: map with school districts highlighted, public transportation pointers, school pointers
-# - step 2: school info
-#     - input: click on school
-#     - output: directory, NCES, swd
-# - step 3: public transit info
-#     - input: click on public transportation
-#     - output: stop, route
-# - step 4: VA public schools info
-#     - input: click on "VA public schools" tab
-#     - output: statistics, relevant pages
-# - step 5: sources
-#     - input: click on "sources and acknowledgements" tab
-#     - output: link to github, liscence, and sources w brief description of what they were used for, acknowledgements + gao
-# - step 6: IDEA act
-#     - input: click on "What is the IDEA Act?" tab
-#     - output: redirect to idea act page of government website
-
-
-
-
 # Connect to our deployed Neon DB
 NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
 NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
 engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
-
-
 
 # Add a custom style sheet to control how the dashboard looks
 external_stylesheets = [dbc.themes.CERULEAN]
@@ -55,11 +29,6 @@ external_stylesheets = [dbc.themes.CERULEAN]
 # Define the Dash app as a Python variable
 app = Dash(__name__, external_stylesheets = external_stylesheets)
 server = app.server
-
-# app = Dash()
-
-# # Requires Dash 2.17.0 or later
-# app.layout = [html.Div(children='Hello World')]
 
 # Graphs, Charts, etc.
 swd_chart = dag.AgGrid(
@@ -70,27 +39,13 @@ database_schoolname_chart = dag.AgGrid(
                     rowData=database_schoolname.to_dict('records'),
                     columnDefs=[{"field": i, 'width': 300} for i in database_schoolname.columns],  # large directory with addresses
                     )
-#m = va_sd.explore()
-# schools_gdf.explore(
-#     m=m,
-#     color="pink"
-# )
 
 fig1 = px.scatter_map(schools_gdf, lat="LAT", lon="LON", hover_name="NAME", hover_data=["STREET", "ZIP", "CITY"], map_style = "open-street-map", title="Map of VA Public Schools")  # schools graph
 explore1 = dcc.Graph(figure=fig1)
 
-# fig2 = px.scatter_map(va_sd, hover_name="NAME", hover_data=["LOGRADE", "HIGRADE"], map_style = "open-street-map")  # schools graph
-# explore2 = dcc.Graph(figure=fig2)
-
 fig3 = px.scatter_map(geocsv_stops_gdf, lat="stop_lat", lon="stop_lon", color="route_long_name_1", hover_name="stop_name", hover_data=["stop_desc", 
 "agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map", title="Map of VA Public Transportation Colored by Route")  # hover_data only columns with none missing...
 explore3 = dcc.Graph(figure=fig3)
-
-# fig4 = px.scatter_map(, lat="stop_lat", lon="stop_lon", color="route_long_name_1", hover_name="stop_name", hover_data=["stop_desc", 
-# "agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map", title="Map of VA Schools and Public Transportation Colored by Route")  # hover_data only columns with none missing...
-# explore3 = dcc.Graph(figure=fig4)
-
-
 
 # App layout
 app.layout = [

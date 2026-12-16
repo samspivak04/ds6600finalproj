@@ -10,6 +10,18 @@ import yaml
 import psycopg
 from sqlalchemy import create_engine
 
+dotenv.load_dotenv()
+POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
+
+dbms = 'postgresql'
+package = 'psycopg'
+user = 'postgres'
+password = POSTGRES_PASSWORD
+host = 'localhost'
+port = '5432'
+db = 'ideadashboard'
+
+engine = create_engine(f'{dbms}+{package}://{user}:{password}@{host}:{port}/{db}',  connect_args={'connect_timeout': 10})
 class ideadashboard:
     # ENV variables and user agent
     def __init__(self):
@@ -25,10 +37,6 @@ class ideadashboard:
         self.engine = f'postgresql+psycopg://postgres:{self.POSTGRES_PASSWORD}@localhost:5432/ideadashboard'
         self.db_url = os.getenv('NEON_DATABASE_URL_UNPOOLED')
         self.neon_engine = create_engine(self.db_url.replace('postgresql://', 'postgresql+psycopg://'), pool_pre_ping=True)
-
-
-
-
 
 # Document data
     def pandas_df_to_dbml(self, df: pd.DataFrame, table_name: str) -> str:
