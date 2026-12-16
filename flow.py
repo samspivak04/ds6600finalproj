@@ -11,7 +11,7 @@ import geopandas as gpd
 import os
 import psycopg
 from sqlalchemy import create_engine
-import pygris
+#import pygris
 
 import plotly.express as px
 import plotly.figure_factory as ff
@@ -55,7 +55,7 @@ schools_gdf = gpd.GeoDataFrame(
     geocode_schoolsdf, geometry=gpd.points_from_xy(geocode_schoolsdf.LON, geocode_schoolsdf.LAT), crs="EPSG:4326"
 )
 
-va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
+#va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
 
 # VA public transportation
 #geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')

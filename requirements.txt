@@ -54,8 +54,7 @@ dash
 dash-bootstrap-components
 
 geopandas
-pygris
-dash_bootstrap_components
+#pygris
 dash_ag_grid
 python-dotenv
 PyYAML

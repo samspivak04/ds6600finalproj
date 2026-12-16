@@ -4,14 +4,14 @@ import geopandas as gpd
 import os
 import psycopg
 from sqlalchemy import create_engine
-import pygris
+#import pygris
 
 import plotly.express as px
 import plotly.figure_factory as ff
 
 import dash
 from dash import dcc, html, Dash
-from dash.dependencies import Input, Output
+#from dash.dependencies import Input, Output
 import dash_bootstrap_components as dbc
 import dash_ag_grid as dag
 import zipfile
