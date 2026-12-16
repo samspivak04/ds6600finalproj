@@ -35,7 +35,7 @@ class ideadashboard:
         self.useragent = f'{self.botname}/{self.version} ({self.github}) python-requests/{requests.__version__}'
         self.headers = {'User-Agent': self.useragent}
         self.engine = f'postgresql+psycopg://postgres:{self.POSTGRES_PASSWORD}@localhost:5432/ideadashboard'
-        self.db_url = os.getenv('NEON_DATABASE_URL_POOLED')
+        self.db_url = os.getenv('NEON_DATABASE_URL_UNPOOLED')
         self.neon_engine = create_engine(self.db_url.replace('postgresql://', 'postgresql+psycopg://'), pool_pre_ping=True)
 
 # Document data
