@@ -119,7 +119,7 @@ directorydf.to_sql('directory_sql', con=engine, chunksize=4000, index=False, if_
 
 # join school addresses and directory along school name (PK should be nces id)
 myquery = f'''
-    SELECT *
+    SELECT s.STREET, s.CITY, s.ZIP, s.Division_Name, d.Address1, d.Address2, d.Phone_Number
     FROM schools_sql s
     INNER JOIN directory_sql d
         ON s.ncesschoolnum = d.ncesschoolnum
