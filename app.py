@@ -85,6 +85,11 @@ fig3 = px.scatter_map(geocsv_stops_gdf, lat="stop_lat", lon="stop_lon", color="r
 "agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map", title="Map of VA Public Transportation Colored by Route")  # hover_data only columns with none missing...
 explore3 = dcc.Graph(figure=fig3)
 
+# fig4 = px.scatter_map(, lat="stop_lat", lon="stop_lon", color="route_long_name_1", hover_name="stop_name", hover_data=["stop_desc", 
+# "agency_name_1", "route_id_1", "route_long_name_1"], map_style = "open-street-map", title="Map of VA Schools and Public Transportation Colored by Route")  # hover_data only columns with none missing...
+# explore3 = dcc.Graph(figure=fig4)
+
+
 
 # App layout
 app.layout = [

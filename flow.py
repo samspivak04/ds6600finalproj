@@ -100,6 +100,10 @@ directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
 #directorydf = directorydf["ncesschoolnum"].astype(float)
 directorydf.to_sql('directory_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
 
+geocsv_stops_gdf = pd.DataFrame(geocsv_stops_gdf.drop(columns="geometry"))
+print(geocsv_stops_gdf.shape, type(geocsv_stops_gdf))
+geocsv_stops_gdf.to_sql('geocsv_stops_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
+
 # Put the Data into One Database
 # myquery = f'''
 #     SELECT c.bioguide_id, vc.agree, m.left_right_ideology, m.party, m.state, m.district, m.full_name
@@ -114,8 +118,16 @@ directorydf.to_sql('directory_sql', con=engine, chunksize=4000, index=False, if_
 #                             LIMIT 1)        
 #     '''
 # database_schoolname = pd.read_sql_query(myquery, con=engine)
-# join school addresses and public transportation along lat/lon
 
+# join school addresses and public transportation along lat/lon -- no point in this?
+# myquery = f'''
+#     SELECT *
+#     FROM schools_sql s
+#     INNER JOIN geocsv_stops_sql g
+#         ON s.LAT = g.stop_lat AND s.LON = g.stop_lon
+#     '''
+# database_latlon = pd.read_sql_query(myquery, con=engine)
+# print(database_latlon)
 
 # join school addresses and directory along school name (PK should be nces id)
 myquery = f'''
@@ -125,7 +137,7 @@ myquery = f'''
         ON s.ncesschoolnum = d.ncesschoolnum
     '''
 database_schoolname = pd.read_sql_query(myquery, con=engine)
-print(database_schoolname)
+#print(database_schoolname)
 # schools_gdf = schools_gdf.drop(columns="geometry")
 # schools_gdf = schools_gdf.rename(columns={"NCESSCH":"ncesschoolnum"})
 # directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
@@ -144,7 +156,7 @@ def docker_launch():
     print(result.stdout + result.stderr)
     result.check_returncode()
 
-## Create new Postgres DB if contrans DB does not exist (GitHub actions always starts from scratch)
+## Create new Postgres DB if ideadashboard DB does not exist (GitHub actions always starts from scratch)
 create_new_db = task(idea.create_new_db, name='create_new_db')
 
 ## Upload processed data to postgres
