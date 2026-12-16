@@ -70,7 +70,7 @@ class ideadashboard:
 
 # Upload to Docker DB
     
-    #Create new contrans DB
+    #Create new ideadashboard DB
     def create_new_db(self):
         dbserver = psycopg.connect(
             user = 'postgres',

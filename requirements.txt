@@ -43,8 +43,8 @@
 
 pandas
 numpy
-matplotlib
-pyglet
+#matplotlib
+#pyglet
 requests
 sqlalchemy
 psycopg[binary]
