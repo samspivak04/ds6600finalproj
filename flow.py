@@ -41,24 +41,24 @@ engine = create_engine(f'{dbms}+{package}://{user}:{password}@{host}:{port}/{db}
 
 # Incorporate data
 with zipfile.ZipFile("finalprojdata.zip") as zipf:
-    # with zipf.open("finalprojdata/2025-26 Educational Environment Final(1)(1).xlsx") as va_stats:
-    #     vadf = pd.read_excel(va_stats, skiprows=4)  # VA statistics... not specific to school
-    # with zipf.open("finalprojdata/2024-25 SWD Participation and Performance Report.xlsx") as swd:
-    #     swd_df = pd.read_excel(swd, skiprows=2)  # need to skip the first two rows and the last row
+    with zipf.open("finalprojdata/2025-26 Educational Environment Final(1)(1).xlsx") as va_stats:
+        vadf = pd.read_excel(va_stats, skiprows=4)  # VA statistics... not specific to school
+    with zipf.open("finalprojdata/2024-25 SWD Participation and Performance Report.xlsx") as swd:
+        swd_df = pd.read_excel(swd, skiprows=2)  # need to skip the first two rows and the last row
     with zipf.open("finalprojdata/EDGE_GEOCODE_PUBLICSCH_2425.xlsx") as geocode_schools:
         geocode_schoolsdf = pd.read_excel(geocode_schools)  # addresses
-    # with zipf.open("finalprojdata/Public_School_report.csv") as directory:
-    #     directorydf = pd.read_csv(directory, skiprows=[0, 1, 301, 987, 1257, 1552, 2744])  # some of the rows had too many fields
-    #     # VA schools with addresses!!!!
-    # with zipf.open("finalprojdata/tl-dataset-US-2026-11-01T11_23_32-stops.csv") as geocsv_stops1:
-    #     geocsv_stops = pd.read_csv(geocsv_stops1)
+    with zipf.open("finalprojdata/Public_School_report.csv") as directory:
+        directorydf = pd.read_csv(directory, skiprows=[0, 1, 301, 987, 1257, 1552, 2744])  # some of the rows had too many fields
+        # VA schools with addresses!!!!
+    with zipf.open("finalprojdata/tl-dataset-US-2026-11-01T11_23_32-stops.csv") as geocsv_stops1:
+        geocsv_stops = pd.read_csv(geocsv_stops1)
     
     
     #print(content.decode())
 
 # specific to school
 
-#swd_df = swd_df[swd_df['Level Type'] == 'School']  # it's not 'VA' it's 'VA ' # VA statistics specific to school
+swd_df = swd_df[swd_df['Level Type'] == 'School']  # it's not 'VA' it's 'VA ' # VA statistics specific to school
 
 #https://nces.ed.gov/programs/edge/Geographic/SchoolLocations
 
@@ -67,25 +67,25 @@ schools_gdf = gpd.GeoDataFrame(
     geocode_schoolsdf, geometry=gpd.points_from_xy(geocode_schoolsdf.LON, geocode_schoolsdf.LAT), crs="EPSG:4326"
 )
 
-# va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
+va_sd = pygris.school_districts(state = "VA", cb = True, cache = True)  # school districts with geometry
 
-# # VA public transportation
-# #geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')
-# geocsv_stops = geocsv_stops[geocsv_stops['adm1_name'] == 'Virginia']  # filter to only the stops in Virginia
-# geocsv_stops = geocsv_stops.drop(columns=['feed_id', 'feed_version_sha1', 'feed_version_fetched_at', 'departure_count_dow1', 'departure_count_dow1_dir0',
-#        'departure_count_dow1_dir1', 'departure_count_dow2',
-#        'departure_count_dow2_dir0', 'departure_count_dow2_dir1',
-#        'departure_count_dow3', 'departure_count_dow3_dir0',
-#        'departure_count_dow3_dir1', 'departure_count_dow4',
-#        'departure_count_dow4_dir0', 'departure_count_dow4_dir1',
-#        'departure_count_dow5', 'departure_count_dow5_dir0',
-#        'departure_count_dow5_dir1', 'departure_count_dow6',
-#        'departure_count_dow6_dir0', 'departure_count_dow6_dir1',
-#        'departure_count_dow7', 'departure_count_dow7_dir0',
-#        'departure_count_dow7_dir1', 'adm0_name', 'adm0_iso', 'adm1_name', 'adm1_iso', 'stop_onestop_id'])  # drop not inplace??
-# geocsv_stops_gdf = gpd.GeoDataFrame(
-#     geocsv_stops, geometry=gpd.points_from_xy(geocsv_stops.stop_lon, geocsv_stops.stop_lat), crs="EPSG:4326"
-# )
+# VA public transportation
+#geocsv_stops = pd.read_csv('tl-dataset-US-2026-11-01T11_23_32-stops.csv')
+geocsv_stops = geocsv_stops[geocsv_stops['adm1_name'] == 'Virginia']  # filter to only the stops in Virginia
+geocsv_stops = geocsv_stops.drop(columns=['feed_id', 'feed_version_sha1', 'feed_version_fetched_at', 'departure_count_dow1', 'departure_count_dow1_dir0',
+       'departure_count_dow1_dir1', 'departure_count_dow2',
+       'departure_count_dow2_dir0', 'departure_count_dow2_dir1',
+       'departure_count_dow3', 'departure_count_dow3_dir0',
+       'departure_count_dow3_dir1', 'departure_count_dow4',
+       'departure_count_dow4_dir0', 'departure_count_dow4_dir1',
+       'departure_count_dow5', 'departure_count_dow5_dir0',
+       'departure_count_dow5_dir1', 'departure_count_dow6',
+       'departure_count_dow6_dir0', 'departure_count_dow6_dir1',
+       'departure_count_dow7', 'departure_count_dow7_dir0',
+       'departure_count_dow7_dir1', 'adm0_name', 'adm0_iso', 'adm1_name', 'adm1_iso', 'stop_onestop_id'])  # drop not inplace??
+geocsv_stops_gdf = gpd.GeoDataFrame(
+    geocsv_stops, geometry=gpd.points_from_xy(geocsv_stops.stop_lon, geocsv_stops.stop_lat), crs="EPSG:4326"
+)
 
 
 # SQL
@@ -94,11 +94,11 @@ schools_gdf = pd.DataFrame(schools_gdf.drop(columns="geometry"))
 schools_gdf = schools_gdf.rename(columns={"NCESSCH":"ncesschoolnum"})
 #schools_gdf = schools_gdf["ncesschoolnum"].astype(float)
 print(schools_gdf.shape, type(schools_gdf))
-schools_sql = schools_gdf.to_sql('schools_gdf', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
-print("joemama")
+schools_gdf.to_sql('schools_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
+print(directorydf.shape, type(directorydf))
 directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
 #directorydf = directorydf["ncesschoolnum"].astype(float)
-directory_sql = directorydf.to_sql('directorydf', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
+directorydf.to_sql('directory_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
 
 # Put the Data into One Database
 # myquery = f'''
@@ -118,22 +118,22 @@ directory_sql = directorydf.to_sql('directorydf', con=engine, chunksize=4000, in
 
 
 # join school addresses and directory along school name (PK should be nces id)
-# myquery = f'''
-#     SELECT *
-#     FROM schools_sql s
-#     INNER JOIN directory_sql d
-#         ON s.ncesschoolnum = d.ncesschoolnum
-#     '''
-# database_schoolname = pd.read_sql_query(myquery, con=engine)
-# print(database_schoolname)
+myquery = f'''
+    SELECT *
+    FROM schools_sql s
+    INNER JOIN directory_sql d
+        ON s.ncesschoolnum = d.ncesschoolnum
+    '''
+database_schoolname = pd.read_sql_query(myquery, con=engine)
+print(database_schoolname)
 # schools_gdf = schools_gdf.drop(columns="geometry")
-schools_gdf = schools_gdf.rename(columns={"NCESSCH":"ncesschoolnum"})
-directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
-database_schoolname = schools_gdf.merge(
-    directorydf,
-    on="ncesschoolnum",
-    how="inner"
-)
+# schools_gdf = schools_gdf.rename(columns={"NCESSCH":"ncesschoolnum"})
+# directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
+# database_schoolname = schools_gdf.merge(
+#     directorydf,
+#     on="ncesschoolnum",
+#     how="inner"
+# )
 
 
 
