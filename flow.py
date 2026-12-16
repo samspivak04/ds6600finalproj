@@ -100,9 +100,9 @@ directorydf = directorydf.rename(columns={"NCES School Num ":"ncesschoolnum"})
 #directorydf = directorydf["ncesschoolnum"].astype(float)
 directorydf.to_sql('directory_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
 
-geocsv_stops_gdf = pd.DataFrame(geocsv_stops_gdf.drop(columns="geometry"))
-print(geocsv_stops_gdf.shape, type(geocsv_stops_gdf))
-geocsv_stops_gdf.to_sql('geocsv_stops_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
+# geocsv_stops_gdf = pd.DataFrame(geocsv_stops_gdf.drop(columns="geometry"))
+# print(geocsv_stops_gdf.shape, type(geocsv_stops_gdf))
+# geocsv_stops_gdf.to_sql('geocsv_stops_sql', con=engine, chunksize=4000, index=False, if_exists='replace', method='multi')
 
 # Put the Data into One Database
 # myquery = f'''
@@ -145,7 +145,7 @@ database_schoolname = pd.read_sql_query(myquery, con=engine)
 #     directorydf,
 #     on="ncesschoolnum",
 #     how="inner"
-# )
+# 
 
 
 
